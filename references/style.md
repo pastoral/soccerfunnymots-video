@@ -134,23 +134,34 @@ Timing rule: write times as `frame / 30` rounded down, so frame 83 is `2.766666`
 
 ## 3. Storytelling defaults
 
-**Core formula: the Ironic Kindness Reframe.** Real bad moments (fouls, misses, cards, slaps, hair pulls, players down, balls into the stands) are narrated **completely sincerely** as acts of kindness. The roast is implied, never stated.
+**Core formula: Deadpan Ironic Reframe (`story.theme`).** Real match moments (fouls, misses, cards, clashes, feuds, sideline arguments, questionable calls, celebrations) are narrated **completely sincerely** in a deadpan voiceover that roasts the moment without breaking character. The roast is implied, never stated.
+
+### Theme / Angle Library (`story.theme`)
+| Theme | Focus | Examples |
+|---|---|---|
+| `kind-act` *(default)* | Ironic "acts of kindness" | Fouls, misses, hair pulls, or balls kicked into the stands framed as generous gestures |
+| `controversy` | Clashes & feuds in the funniest deadpan way | Player-vs-player clashes, country/club rivalries, player-vs-coach/manager feuds |
+| `dictator` | Star "running the club" | Players (e.g., Mbappé, Messi) "overruling" the manager, calling lineups, tactics, or transfers |
+| `referee-boy` / `fifa-boy` | Favouritism by refs or organizations | Controversial calls, soft penalties, spared cards, or VAR rescues framed as special treatment |
+| `custom` | Any other football comedy/roast angle | User-specified theme or viral match narrative |
 
 **Per moment, 5 beats (10–13 s, 25–40 words):**
-1. **Trigger:** "When/After <STAR> noticed / saw / heard…" or "<STAR> was about to score an easy goal when he noticed…"
-2. **Absurd motive:** a spider on his leg · his dream was to… · he was tired · a little fan wanted the ball · kids from the moon
-3. **Kind action:** "so he kindly…", "took it upon himself to…", "without wasting a single second…"
-4. **Confirmation:** the real consequence, framed as approval. "The referee was so touched that he gave him a yellow card."
-5. **Tag:** "What a gentleman!" / "What a GOAT." / "What a teammate!" / "Now that's what you call a real fan."
+1. **Trigger:** "When/After <STAR> noticed / saw / heard…" or "<STAR> was about to…"
+2. **Absurd motive / comedic spin:** a spider on his leg · his dream was to… · he didn't like the manager's tactic · he reminded the referee who the boss is · a little fan wanted the ball · kids from the moon
+3. **Visible action:** "so he kindly…", "took it upon himself to…", "immediately overruled…", "without wasting a single second…"
+4. **Confirmation:** the real consequence, framed as sincere approval or normal protocol. "The referee was so touched that he gave him a yellow card." / "The coach quietly nodded and accepted his new role."
+5. **Tag:** "What a gentleman!" / "What a GOAT." / "What a teammate!" / "The real manager!" / "Totally not rigged!" / "Best friends forever!"
 
-**Video:** Moment 1 is the hook and starts on frame 0 with the most absurd gag. Link moments with "But when…", "A few minutes later…", "Seeing all this kindness, <rival> couldn't let <team> look ungrateful…". End on the tag over a reaction close-up.
+**Video:** Moment 1 is the hook and starts on frame 0 with the most absurd gag. Link moments with "But when…", "A few minutes later…", "Seeing all this kindness, <rival> couldn't let <team> look ungrateful…", or "Meanwhile, the real boss…". End on the tag over a reaction close-up.
 
-**Gag library:** bug/spider rescue · nap helper (😴) · dream fulfilment · gift to fans "watching from heaven" · moon/space (shots over the bar) · referee as supportive dad · barber "fresh low taper" (hair pull) · football couple · mercy for the losing team · early celebration.
+**Gag library:** bug/spider rescue · nap helper (😴) · dream fulfilment · gift to fans "watching from heaven" · moon/space (shots over the bar) · referee as supportive dad / personal bodyguard · barber "fresh low taper" (hair pull) · football couple · mercy for the losing team · early celebration · player-as-dictator / real manager · peaceful "friendship talk" (heated clash/feud) · FIFA/VAR VIP membership.
 
-**Vocabulary:** kindly, kind-hearted, gentleman, GOAT, heroic, selfless, generous, so touched, so grateful, took it upon himself, refused to, even the fans supported his decision.
+**Vocabulary:** kindly, kind-hearted, gentleman, GOAT, heroic, selfless, generous, so touched, so grateful, took it upon himself, refused to, even the fans supported his decision, politely reminded, totally fair, the real boss.
 
 | Parameter | Default | Range |
 |---|---|---|
+| `story.theme` | `kind-act` | `kind-act` / `controversy` / `dictator` / `referee-boy` / `fifa-boy` / `custom` |
+| `funny.scale` | `3/5` | `1–5` (`1` = funny → `5` = most funny moments) |
 | `tone.irony` | deadpan-sincere | deadpan / playful / savage |
 | `tone.roastLevel` | 3/5 | 1–5 (higher adds rival-club jabs, e.g. "…happiness Man United never could") |
 | `lang.level` | grade 6, past tense, 3rd person | grade 4–9 |
@@ -159,7 +170,14 @@ Timing rule: write times as `frame / 30` rounded down, so frame 83 is `2.766666`
 | `callbacks` | on ("After helping X achieve his dream…") | on/off |
 | `facts.densityPerMoment` | 1 real fact (names, match, real outcome) | 0–2 |
 
-**Guardrails:** no real serious injuries, deaths or tragedies; no race, religion, nationality, body or sexuality jokes; no innuendo beyond light 'couple' banter; kids in the crowd stay wholesome; roast on-pitch actions only. Spell names right and check the TTS pronunciation (the references say "Lameen" and "Holland", so don't copy that).
+### Funny Scale (`funny.scale`, 1–5)
+- **1 — Funny:** Light deadpan chuckle; gentle ironic framing of a minor slip, miss, or reaction.
+- **2 — Playfully Funny:** Clear comedic exaggeration and cheeky motive twists.
+- **3 — Very Funny (default):** Sharp viral gag, strong absurd motive, and punchy contrast between action and deadpan VO.
+- **4 — Hilariously Absurd:** High-absurdity escalating comedy, stacked fake dialogue, and bold comedic callbacks.
+- **5 — Most Funny:** Peak chaotic, unhinged moments—maximum comedic escalation, outrageous deadpan spin, and unforgettable punchline/reaction payoff.
+
+**Guardrails:** no real serious injuries, deaths or tragedies; no race, religion, nationality, body or sexuality jokes; no innuendo beyond light 'couple' banter; kids in the crowd stay wholesome; both on-pitch and off-pitch actions of players, coaches/managers, and fans are fair game (no off-pitch guardrail). Spell names right and check the TTS pronunciation (the references say "Lameen" and "Holland", so don't copy that).
 
 ### AI TTS voice
 | Setting | Default | Range |
@@ -180,7 +198,7 @@ Timing rule: write times as `frame / 30` rounded down, so frame 83 is `2.766666`
 [M3]      And when <TRIGGER 3>, <STAR> took kindness to another level by <REAL ACTION 3>.
 [TAG]     What a <gentleman / GOAT / teammate>!
 ```
-Title: `<Star | Club A x Club B> <Kind|Wholesome|Awesome|Respect> Moments 🤍<emoji>`, under 45 characters. Hashtags: #football #soccer #shorts #<player> #<club>.
+Title: `<Star | Club A x Club B> <Kind | Controversy | Dictator | Referee Boy | FIFA Boy | Respect> Moments 🤍<emoji>`, under 45 characters. Hashtags: #football #soccer #shorts #<player> #<club>.
 
 ---
 

@@ -1,6 +1,6 @@
 # soccerfunnymots-video
 
-A Claude Code skill that produces a 9:16 football Short in an ironic "acts of kindness" style. Real match moments are narrated as if every foul, miss or celebration were a generous gesture, with a deadpan, roasting voice-over. It covers ideas to the rendered MP4:
+A Claude Code skill that produces a 9:16 football Short in the SoccerFunnyMots deadpan-roasting style. Real match moments are narrated completely sincerely—covering ironic "acts of kindness", player/country/club/coach controversies & feuds, "dictator" players (e.g., Mbappé, Messi), "referee boy / FIFA boy" favouritism gags, and more. It covers ideas to the rendered MP4:
 
 - **Ideas:** 10 ideas, each with 3–5 *web-verified* real moments.
 - **Storyboard and clip list** with search terms for every clip you need to find.
