@@ -36,7 +36,7 @@ Or clone it anywhere and link it into `~/.claude/skills/soccerfunnymots-video`. 
 ## Setup
 
 1. **Your Flow profiles (private).** Copy `google-flow/profiles.example.json` to `~/.gflow/profiles.json` and list your gflow profiles and project ids. **The first enabled profile is your primary account**; the rest are the failover chain, in order. Set `$GFLOW_PROFILES` to use another path. This file stays on your PC and is never committed.
-2. **Where videos go.** Set the `VIDEO_WORK_ROOT` environment variable to your video work folder. Each video gets its own folder under `%VIDEO_WORK_ROOT%\Football\SoccerFunnyMoto\videos\`. If it isn't set, the skill asks you.
+2. **Where videos go.** Set the `VIDEO_WORK_ROOT` environment variable to your video work folder. Each video gets its own folder, named after its project title, directly inside `%VIDEO_WORK_ROOT%`. If it isn't set, the skill asks you.
 
 ## What's inside
 

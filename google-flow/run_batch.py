@@ -6,12 +6,9 @@ Profiles come from a private JSON file, never from this repo:
   $GFLOW_PROFILES, else ~/.gflow/profiles.json   (format: see profiles.example.json)
 Only entries with "enabled": true are used, in file order.
 
-Unusual-activity rule:
- 1. A profile raises "unusual activity" -> switch to the next profile.
- 2. If the new profile also raises it within 3 min of that switch -> cool down 20 min.
- 3. After the cool-down, resume on the next unflagged profile.
- 4. A flagged profile rests 3 h from its flag (kept in flags.json across restarts).
- 5. Every profile flagged/resting -> stop (exit 2) and report.
+Failover: an ordinary failure (timeout, credits, signed out) is retried once, then the next profile is used.
+Unusual-activity rule: stop the whole batch (exit 2), never switch profiles. Stays stopped for 3 h
+(kept in flags.json across restarts).
 """
 import json, os, re, subprocess, sys, time, tempfile
 from pathlib import Path
@@ -71,19 +68,9 @@ class FlagState:
         return [p for p in PROFILES if not self.resting(p[0])]
 
     def on_flag(self, profile):
-        """Record a flag; returns True if a cool-down was taken."""
-        now = self.clock()
-        self.flags[profile] = now
+        """Record a flag. The whole batch stays stopped for 3 h after it."""
+        self.flags[profile] = self.clock()
         self.save()
-        cooled = False
-        if self.last_switch is not None and now - self.last_switch < SWITCH_WINDOW_S:
-            log(f"FLAG on {profile} within 3 min of the last switch: cooling down 20 min")
-            self.sleep(COOLDOWN_S)
-            cooled = True
-        else:
-            log(f"FLAG on {profile}: resting it 3 h, switching to the next profile")
-        self.last_switch = self.clock()
-        return cooled
 
 
 def run(prompt, refs, profile, project, aspect):
@@ -110,7 +97,8 @@ def main():
     st = FlagState()
     resting = [p for p, _ in PROFILES if st.resting(p)]
     if resting:
-        log(f"START: resting from earlier flags: {resting}")
+        log(f"STOPPED: unusual-activity block on {resting} less than 3 h ago. Not switching profiles.")
+        sys.exit(2)
     done = 0
     for out, refs, prompt in J:
         dest = ROOT / out
@@ -144,8 +132,8 @@ def main():
                 time.sleep(GAP)
                 if FLAG_RE.search(tail):
                     st.on_flag(profile)
-                    tried.discard(profile)  # it is resting now; available() drops it
-                    break
+                    log(f"STOPPED: unusual-activity block on {profile}. No failover. Missing {len(missing())}: {missing()}")
+                    sys.exit(2)
         if not got:
             log(f"GAVE UP {out}: failed on every available profile")
         done += 1

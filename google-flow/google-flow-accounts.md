@@ -52,14 +52,11 @@ gflow_generate_image(
 ## 4b. PC-wide throttle: cool down instead of burning through accounts
 **What happened once:** one account tripped the bot check after about 63 images. For the next 17 minutes, **every** profile failed with the same `Unknown Error` (the same `sha256:` signatures), on unrelated prompts, even a plain football photo. Then, with nothing changed locally, all of them worked again. Account failover only used up the chain.
 
-**"Unusual activity" rule:**
-1. A profile raises "unusual activity" (WAF 403 / `PUBLIC_ERROR_UNUSUAL_ACTIVITY`) → **switch automatically** to the next profile and keep going.
-2. If the new profile also raises "unusual activity" **within 3 minutes of that switch** → **cool down 20 minutes**. Otherwise carry on generating.
-3. After the cool-down, resume on the **next unflagged** profile (skip both flagged ones).
-4. A flagged profile **rests 3 hours** from its flag, then it is allowed again (the runner keeps flag times in `flags.json`, so a restart remembers).
-5. Every profile flagged or resting → **stop and tell the user** what's done and what's missing.
+**"Unusual activity" rule (overrides §4):**
+1. A profile raises "unusual activity" (WAF 403 / `PUBLIC_ERROR_UNUSUAL_ACTIVITY`) → **stop all Flow generation**. Do not switch profiles.
+2. Tell the user what's done and what's missing. No Flow jobs for 3 hours.
 
-**Other throttle signs** (no WAF message): 2 different profiles failing back to back with the same `Unknown Error` / `sha256:` detail, or flow.google.com timing out from this PC. Treat it like rule 2: cool down 20 min, then continue on the next profile.
+**Other throttle signs** (no WAF message): 2 different profiles failing back to back with the same `Unknown Error` / `sha256:` detail, or flow.google.com timing out from this PC. Stop and tell the user.
 
 An image that fails on 2+ profiles **outside** a throttle window (others succeed around it) is a prompt that Flow rejects. Rewrite the prompt (soften wording, drop the risky detail), or fall back to a held still. Don't keep retrying it.
 
@@ -77,7 +74,7 @@ Diagnose afterwards from gflow's local records in its data folder: `gflow.db` (t
 | Transport timeout after submit | Free for images: retry once, then fail over. |
 | `signed_out_shell` | The user reruns `gflow auth login --profile <name>`. |
 | HTTP 429/503 | Wait; don't loop. |
-| WAF "unusual activity", or the same `Unknown Error` on 2+ profiles in a row | Follow the §4b rule: switch profile; a second flag within 3 min of the switch → cool down 20 min; flagged profiles rest 3 h; all flagged → stop and tell the user. |
+| WAF "unusual activity", or the same `Unknown Error` on 2+ profiles in a row | Follow the §4b rule: stop and tell the user. Do not switch profiles. |
 | Gflow browser jobs all fail with "_bootstrap_and_resolve_locale" | A dead Windows proxy is on. The user turns it off. |
 | Off-model face or wrong pose | Capitalise the signature features or the pose, add the neighbouring pose as a reference, re-roll (≤2 without asking). |
 | Upgrade gflow | The user closes Claude Code (the MCP server locks the folder), then runs `uv tool install --force gflow-cli@latest`. |

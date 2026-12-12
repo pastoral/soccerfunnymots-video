@@ -10,7 +10,7 @@
 
 ## 1. Production workflow (hybrid; approval gate = ⛔)
 
-| # | Stage | Who | Output (in `videos\<yyyy-mm-dd>-<slug>\`) |
+| # | Stage | Who | Output (in `%VIDEO_WORK_ROOT%\<project title>\`) |
 |---|---|---|---|
 | 0 | **10 video ideas**: from the user's topic, or trending picks. Each has 3–5 real, web-verified moments ⛔ | Claude | `00_ideas.md` |
 | 1 | User picks 1 idea and sets parameters (`moments.count` 3–5, layout, ambient, capsule…) | User | — |

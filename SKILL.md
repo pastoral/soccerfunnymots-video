@@ -7,13 +7,13 @@ description: Produce a SoccerFunnyMots-style football Short (real match clips na
 
 **Style source of truth:** `references/style.md`. It covers the edit and story defaults and every tunable parameter.
 Human-readable copies (docx and md), if you keep them, live in
-`%VIDEO_WORK_ROOT%\Football\SoccerFunnyMoto\`.
+`%VIDEO_WORK_ROOT%\`.
 Read `references/style.md` before Stage 2 and again before Stage 7.
 
 **Roles:** Claude writes ideas, storyboards and clip lists, processes the VO, edits, and makes thumbnails. The user picks the idea, finds and downloads the clips, and generates the VO in ElevenLabs.
 
 ## Video folder
-Each video gets `%VIDEO_WORK_ROOT%\Football\SoccerFunnyMoto\videos\<yyyy-mm-dd>-<slug>\`, with these subfolders. `VIDEO_WORK_ROOT` is an environment variable holding the user's video work folder; if it is unset, ask the user where their videos live before creating anything.
+Each video gets its own folder directly inside `%VIDEO_WORK_ROOT%`, named after the project title the user gave (for example `%VIDEO_WORK_ROOT%\Kind moments of El Clasico\`; keep the user's wording, only replace characters Windows forbids in folder names). Never add `Football`, `SoccerFunnyMoto`, `videos` or date levels above it. Use a `-2` suffix if the name is already taken. The folder has these subfolders. `VIDEO_WORK_ROOT` is an environment variable holding the user's video work folder; if it is unset, ask the user where their videos live before creating anything.
 ```
 00_ideas.md
 01_storyboard\  storyboard_draft.md  clip_list.md  storyboard_final.md  vo_script.txt
@@ -23,7 +23,7 @@ Each video gets `%VIDEO_WORK_ROOT%\Football\SoccerFunnyMoto\videos\<yyyy-mm-dd>-
 05_render\      <slug>.mp4  publish.md (title, description, hashtags, thumbnails)  thumb_*.png
 06_thumbnails\  ref\ (frames)  raw\ (Flow images)  thumbs.json  thumb_*.png
 ```
-When the user starts from Stage 0 with no idea chosen yet, write `00_ideas.md` into `SoccerFunnyMoto\videos\_ideas\<date>-<topic>.md`. Create the video folder once an idea is picked.
+When the user starts from Stage 0 with no idea chosen yet, write `00_ideas.md` into `%VIDEO_WORK_ROOT%\_ideas\<date>-<topic>.md`. Create the video folder once an idea is picked.
 
 ## Stages and gates
 Gates are marked **[GATE]**. At each one, stop, show the output, and wait for the user's go-ahead or edits. Never move past a gate on your own.
